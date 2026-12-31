@@ -15,6 +15,9 @@ preview/
 *.log
 npm-debug.log*
 
+# Vercel CLI / local deploy metadata
+.vercel/
+
 # OS / editor
 .DS_Store
 Thumbs.db

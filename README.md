@@ -281,6 +281,18 @@ Biến môi trường:
 | `HOST` | `127.0.0.1` | Địa chỉ bind của backend |
 | `OJITEX_API_URL` | `http://127.0.0.1:4000` | Đích proxy `/api` của Vite khi dev |
 
+### Triển khai lên Vercel
+
+Repo có sẵn `vercel.json` và `api/index.js` để chạy frontend tĩnh + API Express trên Vercel:
+
+- **Root Directory**: để trống hoặc `./` (gốc repo, **không** chọn `frontend`) để Vercel đọc
+  `vercel.json` và nhận function `api/index.js`.
+- Build: `npm ci` → `npm run build` → output `frontend/dist` (Vite ghi đúng thư mục này).
+- Rewrite `/api/*` → function `api/index.js` (dùng chung `backend/src/app.js`); các đường dẫn
+  SPA còn lại fallback về `/index.html` để reload `/san-pham`, `/tin-tuc`… không bị 404.
+- `POST /api/contact` vẫn là mô phỏng; trên serverless dữ liệu chỉ nằm trong bộ nhớ của từng
+  function instance, không đảm bảo lưu giữ giữa các request hay giữa các lần cold start.
+
 ---
 
 ## 4. API
