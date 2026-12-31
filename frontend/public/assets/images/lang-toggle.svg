@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="c1"><circle cx="22" cy="26" r="16"/></clipPath>
+    <clipPath id="c2"><circle cx="42" cy="38" r="16"/></clipPath>
+    <clipPath id="uk"><rect x="26" y="22" width="32" height="32" rx="0"/></clipPath>
+  </defs>
+  <!-- VN flag back -->
+  <g clip-path="url(#c1)">
+    <rect x="6" y="10" width="32" height="32" fill="#da251d"/>
+    <polygon fill="#ffde00" points="22,18.2 23.9,23.8 29.8,23.9 25.1,27.4 26.8,33 22,29.6 17.2,33 18.9,27.4 14.2,23.9 20.1,23.8"/>
+  </g>
+  <circle cx="22" cy="26" r="16" fill="none" stroke="#fff" stroke-width="2"/>
+  <!-- UK flag front -->
+  <g clip-path="url(#c2)">
+    <rect x="26" y="22" width="32" height="32" fill="#012169"/>
+    <path d="M26 22 L58 54 M58 22 L26 54" stroke="#fff" stroke-width="6"/>
+    <path d="M26 22 L58 54 M58 22 L26 54" stroke="#C8102E" stroke-width="3.5"/>
+    <path d="M42 22V54 M26 38H58" stroke="#fff" stroke-width="10"/>
+    <path d="M42 22V54 M26 38H58" stroke="#C8102E" stroke-width="6"/>
+  </g>
+  <circle cx="42" cy="38" r="16" fill="none" stroke="#fff" stroke-width="2"/>
+</svg>

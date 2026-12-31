@@ -1,0 +1,483 @@
+/* ==========================================================================
+   Scroll FX — scroll-linked choreography layered over reveal + lazy loading
+   ==========================================================================
+   Imported before reduced-motion.css. Every rule is gated behind
+   `html.fx-on`, which features/scrollFx.js only sets when JS is running and
+   `prefers-reduced-motion` is NOT active — so without JS or under reduced
+   motion the page renders exactly as before (no hidden strokes, no offsets).
+
+   Three cooperating layers:
+   1. Parallax decor — each section publishes a -1..1 travel value in
+      `--fx-p` while it crosses the viewport; blobs, glows, corrugation waves
+      and the about ring drift against the scroll.
+   2. Stroke draw-ins — decorative SVG corrugation / waves are normalised
+      with `pathLength="1"` and drawn via `stroke-dashoffset` when their
+      section enters the viewport (`.is-inview`, or `.is-revealed` for the
+      hero stats block).
+   3. Accent entrances — headings, pillars, cards, media, icons and the
+      footer get their own short `backwards`-filled keyframe entrances on
+      top of the existing reveal / lazy stagger. Keyframes intentionally use
+      `backwards` (never `both`/`forwards`) so hover transforms and WAAPI
+      stagger on the same elements are never overridden once they settle.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Parallax decor (driven by --fx-p, updated per scroll frame)
+   -------------------------------------------------------------------------- */
+.fx-on .hero__blob--blue {
+  transform: translate3d(0, calc(var(--fx-p, 0) * -64px), 0);
+}
+.fx-on .hero__blob--lime {
+  transform: translate3d(0, calc(var(--fx-p, 0) * 48px), 0);
+}
+.fx-on .hero__waves {
+  transform: translate3d(0, calc(var(--fx-p, 0) * -26px), 0);
+}
+.fx-on .about__ring {
+  transform: translate3d(0, calc(var(--fx-p, 0) * -42px), 0);
+}
+.fx-on .about__corr {
+  transform: rotate(6deg) translate3d(0, calc(var(--fx-p, 0) * -30px), 0);
+}
+.fx-on .tour__blob {
+  transform: translate3d(0, calc(var(--fx-p, 0) * -56px), 0);
+}
+.fx-on .tour__wave {
+  transform: translate3d(0, calc(var(--fx-p, 0) * 42px), 0);
+}
+.fx-on .products__corr {
+  transform: translate3d(0, calc(var(--fx-p, 0) * 40px), 0);
+}
+.fx-on .products__glow {
+  transform: translate3d(0, calc(var(--fx-p, 0) * -52px), 0);
+}
+.fx-on .solutions__corr {
+  transform: translate3d(0, calc(var(--fx-p, 0) * -34px), 0);
+}
+.fx-on .solutions__glow {
+  transform: translate3d(0, calc(var(--fx-p, 0) * 42px), 0);
+}
+.fx-on .contact__glow {
+  transform: translate3d(0, calc(var(--fx-p, 0) * 56px), 0);
+}
+.fx-on .contact__corr {
+  transform: rotate(-8deg) translate3d(0, calc(var(--fx-p, 0) * -38px), 0);
+}
+
+/* --------------------------------------------------------------------------
+   2. Decorative SVG strokes drawn in as their block enters the viewport
+   -------------------------------------------------------------------------- */
+/* Hidden state is applied instantly (no transition yet), so `.fx-on` +
+   `.fx-stroke` landing in the same frame cannot animate 0 -> 1. The
+   transition is introduced together with the `0` target below, which starts
+   the draw-in from the hidden state. */
+.fx-on .fx-stroke path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.fx-on .hero.is-inview .fx-stroke path,
+.fx-on .about.is-inview .fx-stroke path,
+.fx-on .tour.is-inview .fx-stroke path,
+.fx-on .products.is-inview .fx-stroke path,
+.fx-on .solutions.is-inview .fx-stroke path,
+.fx-on .contact.is-inview .fx-stroke path,
+.fx-on .stats.is-revealed .fx-stroke path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.5s cubic-bezier(.22, .61, .36, 1) var(--fx-d, 0ms);
+}
+
+/* --------------------------------------------------------------------------
+   3. Section headings — kicker badge pop + italic highlight sweep
+   -------------------------------------------------------------------------- */
+@keyframes fxPop {
+  0% { opacity: 0; transform: translateY(8px) scale(.35) rotate(-32deg); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+.fx-on .section.is-lazy-loaded .section-head.is-revealed .kicker__num,
+.fx-on .section.is-lazy-loaded .section-head.is-revealed .kicker__icon {
+  animation: fxPop .7s cubic-bezier(.34, 1.56, .64, 1) .14s backwards;
+}
+
+.fx-on .section-title em {
+  background-image: linear-gradient(
+    180deg,
+    transparent 58%,
+    rgba(219, 240, 106, .62) 58%,
+    rgba(219, 240, 106, .62) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  transition: background-size .95s cubic-bezier(.22, .61, .36, 1) .3s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.fx-on .section-head--onDark .section-title em {
+  background-image: linear-gradient(
+    180deg,
+    transparent 58%,
+    rgba(219, 240, 106, .22) 58%,
+    rgba(219, 240, 106, .22) 92%,
+    transparent 92%
+  );
+}
+.fx-on .section.is-lazy-loaded .section-head.is-revealed .section-title em,
+.fx-on .section.is-lazy-loaded .section-title.is-revealed em {
+  background-size: 100% 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero — outline / stamp / card / proof icons / stat labels settle in
+   -------------------------------------------------------------------------- */
+@keyframes fxHeroLine {
+  from { transform: translateY(118%); }
+  to { transform: translateY(0); }
+}
+.fx-on .hero__title.is-revealed .hero__line-inner {
+  animation: fxHeroLine .95s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+.fx-on .hero__title.is-revealed .hero__line:nth-child(1) .hero__line-inner { animation-delay: .12s; }
+.fx-on .hero__title.is-revealed .hero__line:nth-child(2) .hero__line-inner { animation-delay: .24s; }
+.fx-on .hero__title.is-revealed .hero__line:nth-child(3) .hero__line-inner { animation-delay: .36s; }
+
+/* Mouse parallax (vars set by scrollFx.js on .hero) */
+.fx-on .hero { --mx: 0; --my: 0; }
+.fx-on .hero__photo {
+  transform: translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -8px), 0);
+  transition: transform .35s ease-out;
+  will-change: transform;
+}
+.fx-on .hero__card {
+  transform: translate3d(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 8px), 0);
+  transition: transform .35s ease-out, box-shadow .35s ease-out;
+  will-change: transform;
+}
+@keyframes fxOutlineIn {
+  from { opacity: 0; transform: translateY(18px) rotate(5deg); }
+  to { opacity: 1; transform: translateY(0) rotate(2.2deg); }
+}
+@keyframes fxStampIn {
+  from { opacity: 0; transform: scale(.35) rotate(-70deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes fxSlideLeft {
+  from { opacity: 0; transform: translate3d(22px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes fxRise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.fx-on .hero__art.is-revealed .hero__outline {
+  animation: fxOutlineIn 1.25s cubic-bezier(.22, .61, .36, 1) .24s backwards;
+}
+.fx-on .hero__art.is-revealed .hero__stamp {
+  animation: fxStampIn .8s cubic-bezier(.34, 1.56, .64, 1) .42s backwards;
+}
+.fx-on .hero__art.is-revealed .hero__card {
+  animation: fxSlideLeft .7s cubic-bezier(.22, .61, .36, 1) .72s backwards;
+}
+.fx-on .hero__proof.is-revealed .hero__proof-icons span {
+  animation: fxPop .6s cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+.fx-on .hero__proof.is-revealed .hero__proof-icons span:nth-child(1) { animation-delay: .42s; }
+.fx-on .hero__proof.is-revealed .hero__proof-icons span:nth-child(2) { animation-delay: .5s; }
+.fx-on .hero__proof.is-revealed .hero__proof-icons span:nth-child(3) { animation-delay: .58s; }
+
+.fx-on .stats.is-revealed .stat__label {
+  animation: fxRise .65s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+.fx-on .stats.is-revealed .stat:nth-child(1) .stat__label { animation-delay: .24s; }
+.fx-on .stats.is-revealed .stat:nth-child(2) .stat__label { animation-delay: .32s; }
+.fx-on .stats.is-revealed .stat:nth-child(3) .stat__label { animation-delay: .4s; }
+.fx-on .stats.is-revealed .stat:nth-child(4) .stat__label { animation-delay: .48s; }
+
+/* --------------------------------------------------------------------------
+   5. About — numbered pillars + core-values label
+   -------------------------------------------------------------------------- */
+.fx-on .about.is-lazy-loaded .pillar.is-revealed .pillar__num {
+  animation: fxPop .7s cubic-bezier(.34, 1.56, .64, 1) .2s backwards;
+}
+@keyframes fxSlideRight {
+  from { opacity: 0; transform: translate3d(-16px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes fxGrowX {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.fx-on .about.is-lazy-loaded .values.is-revealed .values__label {
+  position: relative;
+  animation: fxSlideRight .7s cubic-bezier(.22, .61, .36, 1) .18s backwards;
+}
+.fx-on .about.is-lazy-loaded .values.is-revealed .values__label::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform-origin: left center;
+  animation: fxGrowX .7s cubic-bezier(.22, .61, .36, 1) .32s backwards;
+}
+
+/* --------------------------------------------------------------------------
+   6. Products — card media, labels, arrow and filter pills
+   -------------------------------------------------------------------------- */
+@keyframes fxImgOut {
+  from { opacity: .45; transform: scale(1.16); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fxTagIn {
+  from { opacity: 0; transform: translateY(-7px) scale(.82); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes fxSpinIn {
+  from { opacity: 0; transform: rotate(-140deg) scale(.35); }
+  to { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+.fx-on .products.is-lazy-loaded .product-item:nth-child(1) { --fx-delay: .06s; }
+.fx-on .products.is-lazy-loaded .product-item:nth-child(2) { --fx-delay: .12s; }
+.fx-on .products.is-lazy-loaded .product-item:nth-child(3) { --fx-delay: .18s; }
+.fx-on .products.is-lazy-loaded .product-item:nth-child(4) { --fx-delay: .24s; }
+.fx-on .products.is-lazy-loaded .product-item:nth-child(5) { --fx-delay: .3s; }
+.fx-on .products.is-lazy-loaded .product-item:nth-child(6) { --fx-delay: .36s; }
+.fx-on .products.is-lazy-loaded .product-item:nth-child(7) { --fx-delay: .42s; }
+.fx-on .products.is-lazy-loaded .product-item:nth-child(8) { --fx-delay: .48s; }
+
+.fx-on .products.is-lazy-loaded .product-item .product-card__media img {
+  animation: fxImgOut 1.1s cubic-bezier(.22, .61, .36, 1) var(--fx-delay, .06s) backwards;
+}
+.fx-on .products.is-lazy-loaded .product-item .product-card__cat,
+.fx-on .products.is-lazy-loaded .product-item .product-card__idx {
+  animation: fxTagIn .55s cubic-bezier(.34, 1.56, .64, 1) calc(var(--fx-delay, .06s) + .22s) backwards;
+}
+.fx-on .products.is-lazy-loaded .product-item .round-arrow {
+  animation: fxSpinIn .6s cubic-bezier(.34, 1.56, .64, 1) calc(var(--fx-delay, .06s) + .34s) backwards;
+}
+
+.fx-on .filters.is-revealed .filter-btn {
+  animation: fxRise .55s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+.fx-on .filters.is-revealed .filter-btn:nth-child(1) { animation-delay: .14s; }
+.fx-on .filters.is-revealed .filter-btn:nth-child(2) { animation-delay: .2s; }
+.fx-on .filters.is-revealed .filter-btn:nth-child(3) { animation-delay: .26s; }
+.fx-on .filters.is-revealed .filter-btn:nth-child(4) { animation-delay: .32s; }
+.fx-on .filters.is-revealed .filter-btn:nth-child(5) { animation-delay: .38s; }
+.fx-on .filters.is-revealed .filter-btn:nth-child(n+6) { animation-delay: .44s; }
+
+/* --------------------------------------------------------------------------
+   7. Members — map, legend, cluster buttons and card accents
+   -------------------------------------------------------------------------- */
+@keyframes fxMapIn {
+  from { opacity: .35; transform: scale(1.06) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes fxClusterIn {
+  from { opacity: 0; transform: translateY(10px) scale(.82); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.fx-on .members.is-lazy-loaded .map-card.is-revealed .map-stage__img {
+  animation: fxMapIn 1.2s cubic-bezier(.22, .61, .36, 1) .1s backwards;
+}
+.fx-on .members.is-lazy-loaded .map-card.is-revealed .map-card__legend div {
+  animation: fxRise .6s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+.fx-on .members.is-lazy-loaded .map-card.is-revealed .map-card__legend div:nth-child(1) { animation-delay: .28s; }
+.fx-on .members.is-lazy-loaded .map-card.is-revealed .map-card__legend div:nth-child(2) { animation-delay: .36s; }
+.fx-on .members.is-lazy-loaded .map-card.is-revealed .map-card__legend div:nth-child(3) { animation-delay: .44s; }
+.fx-on .members.is-lazy-loaded .map-card.is-revealed .map-cluster {
+  animation: fxClusterIn .6s cubic-bezier(.34, 1.56, .64, 1) .5s backwards;
+}
+.fx-on .members.is-lazy-loaded .map-card.is-revealed .map-cluster--south {
+  animation-delay: .62s;
+}
+
+.fx-on .members.is-lazy-loaded .member-card:nth-child(1) { --fx-delay: .04s; }
+.fx-on .members.is-lazy-loaded .member-card:nth-child(2) { --fx-delay: .1s; }
+.fx-on .members.is-lazy-loaded .member-card:nth-child(3) { --fx-delay: .16s; }
+.fx-on .members.is-lazy-loaded .member-card:nth-child(4) { --fx-delay: .22s; }
+.fx-on .members.is-lazy-loaded .member-card:nth-child(5) { --fx-delay: .28s; }
+.fx-on .members.is-lazy-loaded .member-card:nth-child(6) { --fx-delay: .34s; }
+.fx-on .members.is-lazy-loaded .member-card:nth-child(7) { --fx-delay: .4s; }
+.fx-on .members.is-lazy-loaded .member-card:nth-child(8) { --fx-delay: .46s; }
+
+.fx-on .members.is-lazy-loaded .member-card .member-card__idx {
+  animation: fxSlideRight .55s cubic-bezier(.22, .61, .36, 1) calc(var(--fx-delay, .04s) + .2s) backwards;
+}
+.fx-on .members.is-lazy-loaded .member-card .member-card__idx::before {
+  transform-origin: left center;
+  animation: fxGrowX .6s cubic-bezier(.22, .61, .36, 1) calc(var(--fx-delay, .04s) + .14s) backwards;
+}
+.fx-on .members.is-lazy-loaded .member-card .member-card__tag {
+  animation: fxTagIn .55s cubic-bezier(.34, 1.56, .64, 1) calc(var(--fx-delay, .04s) + .26s) backwards;
+}
+
+/* --------------------------------------------------------------------------
+   8. News — media zoom-out, floating tag + date settle in
+   -------------------------------------------------------------------------- */
+.fx-on .news.is-lazy-loaded .news-feature.is-revealed .news-feature__media img {
+  animation: fxImgOut 1.25s cubic-bezier(.22, .61, .36, 1) .08s backwards;
+}
+.fx-on .news.is-lazy-loaded .news-feature.is-revealed .news-tag--float {
+  animation: fxTagIn .55s cubic-bezier(.34, 1.56, .64, 1) .42s backwards;
+}
+.fx-on .news.is-lazy-loaded .news-feature.is-revealed .news-feature__media .news-date {
+  animation: fxSlideLeft .55s cubic-bezier(.22, .61, .36, 1) .5s backwards;
+}
+.fx-on .news.is-lazy-loaded .news-card.is-revealed .news-card__media img {
+  animation: fxImgOut 1.25s cubic-bezier(.22, .61, .36, 1) var(--fx-card-delay, .12s) backwards;
+}
+.fx-on .news.is-lazy-loaded .news-side > .news-card:nth-child(1) { --fx-card-delay: .12s; }
+.fx-on .news.is-lazy-loaded .news-side > .news-card:nth-child(2) { --fx-card-delay: .24s; }
+
+/* --------------------------------------------------------------------------
+   8b. Solutions (Đề án cải tiến) — the framed gallery stage settles in once
+   the lazy veil lifts, then the tab rail follows. The keyed poster and info
+   swaps keep their own entry keyframes in solutions.css.
+   -------------------------------------------------------------------------- */
+@keyframes solStageIn {
+  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.97); filter: blur(8px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+.fx-on .solutions:not(.is-lazy-loaded) .sol-gallery,
+.fx-on .solutions:not(.is-lazy-loaded) .sol-rail {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(.985);
+  filter: blur(6px);
+  transition: none;
+}
+.fx-on .solutions.is-lazy-loaded .sol-gallery.is-revealed {
+  animation: solStageIn .85s cubic-bezier(.16, 1, .3, 1) .04s backwards;
+}
+.fx-on .solutions.is-lazy-loaded .sol-rail.is-revealed {
+  animation: fxRise .7s cubic-bezier(.22, .61, .36, 1) .14s backwards;
+}
+
+/* --------------------------------------------------------------------------
+   9. Contact — method icons, trust icons, form field cascade
+   -------------------------------------------------------------------------- */
+.fx-on .contact.is-lazy-loaded .contact-methods.is-revealed .contact-method__icon {
+  animation: fxPop .65s cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+.fx-on .contact.is-lazy-loaded .contact-methods.is-revealed .contact-method:nth-child(1) .contact-method__icon { animation-delay: .16s; }
+.fx-on .contact.is-lazy-loaded .contact-methods.is-revealed .contact-method:nth-child(2) .contact-method__icon { animation-delay: .24s; }
+.fx-on .contact.is-lazy-loaded .contact-methods.is-revealed .contact-method:nth-child(3) .contact-method__icon { animation-delay: .32s; }
+.fx-on .contact.is-lazy-loaded .contact-methods.is-revealed .contact-method__arrow {
+  animation: fxSlideLeft .55s cubic-bezier(.22, .61, .36, 1) .5s backwards;
+}
+.fx-on .contact.is-lazy-loaded .contact__trust.is-revealed .contact__trust-icons span {
+  animation: fxPop .55s cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+.fx-on .contact.is-lazy-loaded .contact__trust.is-revealed .contact__trust-icons span:nth-child(1) { animation-delay: .2s; }
+.fx-on .contact.is-lazy-loaded .contact__trust.is-revealed .contact__trust-icons span:nth-child(2) { animation-delay: .28s; }
+.fx-on .contact.is-lazy-loaded .contact__trust.is-revealed .contact__trust-icons span:nth-child(3) { animation-delay: .36s; }
+
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .contact-form__head,
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .form-row,
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .field,
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .checkbox,
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .btn--block,
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .form-note {
+  animation: fxRise .62s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .contact-form__head { animation-delay: .1s; }
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .form-row:nth-child(2) { animation-delay: .16s; }
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .form-row:nth-child(3) { animation-delay: .22s; }
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .field:nth-child(4) { animation-delay: .28s; }
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .field:nth-child(5) { animation-delay: .34s; }
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .checkbox { animation-delay: .4s; }
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .btn--block { animation-delay: .46s; }
+.fx-on .contact.is-lazy-loaded .contact__form-wrap.is-revealed .contact-form > .form-note { animation-delay: .52s; }
+
+/* --------------------------------------------------------------------------
+   10. Footer — gradient hairline sweeps open + columns settle in
+   -------------------------------------------------------------------------- */
+.fx-on .footer::before {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(.22, .61, .36, 1) .08s;
+}
+.fx-on .footer.is-inview::before {
+  transform: scaleX(1);
+}
+.fx-on .footer.is-inview .footer__top > * {
+  animation: fxRise .75s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+.fx-on .footer.is-inview .footer__top > :nth-child(1) { animation-delay: .1s; }
+.fx-on .footer.is-inview .footer__top > :nth-child(2) { animation-delay: .18s; }
+.fx-on .footer.is-inview .footer__top > :nth-child(3) { animation-delay: .26s; }
+.fx-on .footer.is-inview .footer__top > :nth-child(4) { animation-delay: .34s; }
+.fx-on .footer.is-inview .footer__bottom {
+  animation: fxRise .65s cubic-bezier(.22, .61, .36, 1) .44s backwards;
+}
+
+/* --------------------------------------------------------------------------
+   11. About — entrance choreography that waits for the lazy veil.
+   The section's `[data-reveal]` observer fires as soon as an element peeks
+   in at the bottom edge, while the lazy skeleton (features/lazySections.js)
+   still covers the whole section for the loading beat. Animating on
+   `.is-revealed` alone therefore finished behind the veil and looked static.
+   Here the elements stay in their "before" state until the section is
+   `.is-lazy-loaded`, then play their keyframes once both classes are set —
+   i.e. exactly when the skeleton starts fading away. Layout is untouched.
+   -------------------------------------------------------------------------- */
+.fx-on .about:not(.is-lazy-loaded) .about__visual,
+.fx-on .about:not(.is-lazy-loaded) .about__content [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(.97);
+  filter: blur(6px);
+  transition: none;
+}
+
+.fx-on .about.is-lazy-loaded .about__visual.is-revealed {
+  animation: aboutVisualIn .82s cubic-bezier(.16, 1, .3, 1) .05s backwards;
+}
+.fx-on .about.is-lazy-loaded .about__content > [data-reveal].is-revealed {
+  animation: aboutContentIn .68s cubic-bezier(.22, .61, .36, 1) var(--about-delay, 0s) backwards;
+}
+.fx-on .about.is-lazy-loaded .pillars > .pillar.is-revealed {
+  animation: aboutContentIn .64s cubic-bezier(.22, .61, .36, 1) calc(.24s + var(--delay, 0s)) backwards;
+}
+.fx-on .about.is-lazy-loaded .about__content > .section-head { --about-delay: .06s; }
+.fx-on .about.is-lazy-loaded .about__content > .about__lead { --about-delay: .12s; }
+.fx-on .about.is-lazy-loaded .about__content > .about__text { --about-delay: .18s; }
+.fx-on .about.is-lazy-loaded .about__content > .pillars { --about-delay: .24s; }
+.fx-on .about.is-lazy-loaded .about__content > .values { --about-delay: .34s; }
+.fx-on .about.is-lazy-loaded .about__content > .about__actions { --about-delay: .4s; }
+
+.fx-on .about.is-lazy-loaded .about__visual.is-revealed .about-carousel__frame {
+  animation: aboutFrameIn .95s cubic-bezier(.16, 1, .3, 1) .1s backwards;
+}
+
+@keyframes aboutVisualIn {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.955); filter: blur(8px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+@keyframes aboutContentIn {
+  from { opacity: 0; transform: translate3d(30px, 0, 0); filter: blur(6px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+/* Only clip-path + individual `scale` so the deck's rotate(-1.25deg) frame
+   stays tilted during and after the reveal. */
+@keyframes aboutFrameIn {
+  from { clip-path: inset(7% 8% 7% 8% round 30px); scale: .97; }
+  to { clip-path: inset(0 0 0 0 round 30px); scale: 1; }
+}
+
+@media print {
+  .fx-on .about .about__visual,
+  .fx-on .about .about__content [data-reveal],
+  .fx-on .about .about-carousel__frame {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    clip-path: none !important;
+  }
+}

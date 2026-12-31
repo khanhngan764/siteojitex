@@ -1,0 +1,25 @@
+/* OJITEX VIETNAM — stylesheet entry. Import order preserves the cascade. */
+@import './fonts.css';
+@import './tokens.css';
+@import './shared.css';
+@import './topbar.css';
+@import './mobile-menu.css';
+@import './hero.css';
+@import './stats.css';
+@import './about.css';
+@import './tour.css';
+@import './products.css';
+@import './solutions.css';
+@import './members.css';
+@import './news.css';
+@import './contact.css';
+@import './footer.css';
+@import './floating.css';
+@import './modals.css';
+@import './motion.css';
+@import './lazy.css';
+@import './pages.css';
+@import './responsive.css';
+@import './premium-motion.css';
+@import './scroll-fx.css';
+@import './reduced-motion.css';

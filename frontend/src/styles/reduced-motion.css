@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Reduced motion & print
+   (split from the original style.css — order is preserved in index.css)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   17. Reduced motion & print
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; filter: none; }
+  .js [data-reveal].is-focusing,
+  .js .is-focusing { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .section-lazy { display: none !important; }
+  .hero__product { animation: none; }
+  .hero__stamp-text { animation: none; }
+  .tour-slide__figure img,
+  .tour-slide.is-active .tour-slide__figure img { transform: none; transition: none; }
+  .tour-slide__caption > * { opacity: 1; transform: none; animation: none !important; }
+  .about-slide,
+  .about-slide.is-active,
+  .about-slide.is-leaving { filter: none !important; transform: none !important; transition: none !important; }
+  .about-slide__figure img,
+  .about-slide.is-active .about-slide__figure img { transform: none !important; transition: none !important; }
+  .about-slide__caption > * { opacity: 1; transform: none; animation: none !important; }
+  .about-tab,
+  .about-tab__name,
+  .about-tab__bar,
+  .about-tab__num { transition: none !important; }
+  .modal { transition: opacity .001ms linear, visibility 0s linear 0s !important; }
+  .modal__dialog,
+  .modal.is-open .modal__dialog { filter: none !important; opacity: 1; transform: none; }
+  .modal.is-open .modal__dialog--product .pm__media,
+  .modal.is-open .modal__dialog--product .pm__media img,
+  .modal.is-open .modal__dialog--product .pm__cat,
+  .modal.is-open .modal__dialog--product .pm__badge,
+  .modal.is-open .modal__dialog--product .pm__content > *,
+  .modal.is-open .modal__dialog--product .pm__points li,
+  .modal.is-open .modal__dialog--product #pmApps > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .float-btn--top::before { transition: none; }
+  .float-btn--top.is-returning .icon { animation: none !important; }
+  .scroll-progress__bar { transition: none !important; }
+  .js .mobile-menu.is-open .mobile-nav a { animation: none !important; }
+  .hero__scroll-line i { animation: none !important; opacity: 0; }
+  .hero__line-inner { animation: none !important; transform: none !important; }
+  .field-error:not(:empty) { animation: none !important; }
+  .form-success:not([hidden]) .form-success__icon { animation: none !important; }
+
+  /* Scroll FX (scroll-fx.css): disable parallax, stroke draw-ins and every
+     accent entrance; content keeps its normal static styling. */
+  .fx-on .fx-stroke path { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; transition: none !important; }
+  .fx-on .section-title em { background-image: none !important; transition: none !important; }
+  .fx-on .hero__blob--blue,
+  .fx-on .hero__blob--lime,
+  .fx-on .hero__waves,
+  .fx-on .about__ring,
+  .fx-on .tour__blob,
+  .fx-on .tour__wave,
+  .fx-on .products__corr,
+  .fx-on .products__glow,
+  .fx-on .solutions__corr,
+  .fx-on .solutions__glow,
+  .fx-on .contact__glow { transform: none !important; }
+  .fx-on .about__corr { transform: rotate(6deg) !important; }
+  .fx-on .contact__corr { transform: rotate(-8deg) !important; }
+  .fx-on .footer::before { transform: none !important; transition: none !important; }
+  .fx-on .kicker__num,
+  .fx-on .kicker__icon,
+  .fx-on .pillar__num,
+  .fx-on .values__label,
+  .fx-on .values__label::after,
+  .fx-on .hero__outline,
+  .fx-on .hero__stamp,
+  .fx-on .hero__card,
+  .fx-on .hero__proof-icons span,
+  .fx-on .stat__label,
+  .fx-on .product-card__media img,
+  .fx-on .product-card__cat,
+  .fx-on .product-card__idx,
+  .fx-on .round-arrow,
+  .fx-on .filter-btn,
+  .fx-on .map-stage__img,
+  .fx-on .map-card__legend div,
+  .fx-on .map-cluster,
+  .fx-on .member-card__idx,
+  .fx-on .member-card__idx::before,
+  .fx-on .member-card__tag,
+  .fx-on .news-feature__media img,
+  .fx-on .news-tag--float,
+  .fx-on .news-feature__media .news-date,
+  .fx-on .news-card__media img,
+  .fx-on .contact-method__icon,
+  .fx-on .contact-method__arrow,
+  .fx-on .contact__trust-icons span,
+  .fx-on .contact-form > .contact-form__head,
+  .fx-on .contact-form > .form-row,
+  .fx-on .contact-form > .field,
+  .fx-on .contact-form > .checkbox,
+  .fx-on .contact-form > .btn--block,
+  .fx-on .contact-form > .form-note,
+  .fx-on .footer__top > *,
+  .fx-on .footer__bottom {
+    animation: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .fx-on .about:not(.is-lazy-loaded) .about__visual,
+  .fx-on .about:not(.is-lazy-loaded) .about__content [data-reveal],
+  .fx-on .about.is-lazy-loaded .about__visual.is-revealed,
+  .fx-on .about.is-lazy-loaded .about__content [data-reveal].is-revealed {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .fx-on .about.is-lazy-loaded .about__visual.is-revealed .about-carousel__frame {
+    animation: none !important;
+    clip-path: none !important;
+    scale: none !important;
+  }
+  .fx-on .solutions .sol-gallery,
+  .fx-on .solutions .sol-rail {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .topbar, .site-header, .floating, .mobile-menu, .modal, .toast, .skip-link, .section-lazy { display: none !important; }
+  body { background: #fff; }
+  .section { padding: 32px 0; }
+  .js [data-reveal] { opacity: 1; transform: none; filter: none; animation: none !important; }
+  .products, .contact, .solutions { background: #fff !important; color: #000 !important; }
+  .solutions::before { display: none !important; }
+  .fx-on .fx-stroke path { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; transition: none !important; }
+  .fx-on .section-title em { background-image: none !important; }
+  .fx-on .hero__blob--blue,
+  .fx-on .hero__blob--lime,
+  .fx-on .hero__waves,
+  .fx-on .about__ring,
+  .fx-on .tour__blob,
+  .fx-on .tour__wave,
+  .fx-on .products__corr,
+  .fx-on .products__glow,
+  .fx-on .solutions__corr,
+  .fx-on .solutions__glow,
+  .fx-on .contact__glow,
+  .fx-on .about__corr,
+  .fx-on .contact__corr { transform: none !important; }
+  .fx-on .footer::before { transform: none !important; transition: none !important; }
+  .fx-on .solutions:not(.is-lazy-loaded) .sol-gallery,
+  .fx-on .solutions:not(.is-lazy-loaded) .sol-rail { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .fx-on * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "ojitex-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Website Ojitex Việt Nam — React + Vite frontend, Express API backend",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "node tools/dev.js",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:backend": "npm run dev -w backend",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "serve": "node tools/serve-dist.js",
+    "test": "node tools/run-tests.js",
+    "test:api": "node tools/run-tests.js api",
+    "test:audit": "node tools/run-tests.js audit",
+    "test:counter": "node tools/run-tests.js counter",
+    "test:motion": "node tools/run-tests.js motion",
+    "test:carousel": "node tools/run-tests.js carousel",
+    "test:about-carousel": "node tools/run-tests.js aboutCarousel",
+    "test:scroll-fx": "node tools/run-tests.js scrollFx",
+    "test:pages": "node tools/run-tests.js pages",
+    "test:interaction": "node tools/run-tests.js interaction"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

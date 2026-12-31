@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Statistics odometer
+   (split from the original style.css — order is preserved in index.css)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   6. Stats
+   -------------------------------------------------------------------------- */
+.stats-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(42px, 5.4vw, 74px);
+}
+.stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 34px 12px;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(420px circle at 95% 0%, rgba(44, 99, 179, .62), transparent 62%),
+    linear-gradient(135deg, #0c2238 0%, #102e4b 100%);
+  color: var(--on-dark);
+  box-shadow: 0 30px 62px -32px rgba(12, 34, 56, .7);
+}
+.stats__deco {
+  position: absolute;
+  top: -44px;
+  right: -36px;
+  width: auto;
+  height: 190%;
+  color: var(--lime);
+  opacity: .14;
+  pointer-events: none;
+}
+.stat {
+  position: relative;
+  padding: 4px 26px 4px 28px;
+}
+.stat + .stat::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, .13);
+}
+.stat__num {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: clamp(2.15rem, 3.3vw, 3.05rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+.stat__suffix { margin-left: 2px; color: var(--lime); font-weight: 800; }
+.stat__label {
+  max-width: 215px;
+  margin: 0;
+  color: #aebdcd;
+  font-size: .8rem;
+  line-height: 1.52;
+}
+
+/* Smooth odometer used while the statistics count up. Each column is sized to
+   its final digit so the "+" suffix stays put; the wheel spins digits with a
+   little speed-based blur before settling on the exact value. */
+[data-count].is-odometer {
+  display: inline-flex;
+  align-items: flex-start;
+  height: 1em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.odo__col {
+  position: relative;
+  flex: none;
+  height: 1em;
+}
+.odo__clip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 1em;
+  overflow: hidden;
+  pointer-events: none;
+}
+.odo__wheel {
+  display: block;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, filter;
+}
+.odo__digit {
+  display: block;
+  height: 1em;
+  line-height: 1em;
+  text-align: center;
+}

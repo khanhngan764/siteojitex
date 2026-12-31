@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Standalone menu pages (breadcrumb + 404)
+   Only used by the separate `/gioi-thieu`, `/san-pham`, `/thanh-vien`,
+   `/tin-tuc`, `/lien-he` pages; the home page markup is unchanged.
+   ========================================================================== */
+
+.page-standalone {
+  position: relative;
+}
+
+/* Client-side page swap wrapper (opacity only) and the programmatic focus
+   target that receives focus after an in-app navigation. */
+.page-transition { position: relative; }
+#main { outline: none; }
+#main:focus,
+#main:focus-visible { outline: none; }
+
+.page-crumb {
+  position: relative;
+  z-index: 2;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.page-crumb__inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 0;
+  color: var(--muted);
+  font-size: .73rem;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+.page-crumb a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s;
+}
+.page-crumb a:hover { color: var(--ink); }
+.page-crumb__sep { opacity: .45; }
+.page-crumb__current {
+  margin: 0;
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+}
+
+/* 404 fallback */
+.page-missing { text-align: center; }
+.page-missing__inner { max-width: 620px; margin-inline: auto; }
+.page-missing .kicker { justify-content: center; }
+.page-missing__lead {
+  max-width: 470px;
+  margin: 16px auto 26px;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.8;
+}
+.page-crumb__row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.page-crumb__title {
+  margin: 6px 0 2px;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}

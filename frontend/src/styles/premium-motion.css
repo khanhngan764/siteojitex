@@ -1,0 +1,198 @@
+/* Premium motion foundation (Phase 3) â€” opt-in utilities. */
+.fx-on .pm-smooth {
+  transition: transform var(--motion-smooth) var(--ease-out), opacity var(--motion-smooth) var(--ease-out), filter var(--motion-smooth) var(--ease-out);
+}
+.pm-magnetic {
+  display: inline-block;
+  will-change: transform;
+}
+.pm-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.pm-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.28), rgba(255,255,255,0) 55%);
+  opacity: var(--glare-o, 0);
+  mix-blend-mode: screen;
+  transition: opacity var(--motion-fast) linear;
+}
+.pm-split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.pm-split-word > span {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  filter: blur(6px);
+}
+.fx-on .pm-split-word.is-in > span {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0);
+  transition: transform var(--motion-cinematic) var(--ease-emph), opacity var(--motion-smooth) var(--ease-out), filter var(--motion-smooth) var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-smooth,
+  .pm-split-word > span,
+  .fx-on .pm-split-word.is-in > span {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Phase 4: nav / hero polish */
+.magnetic-cta { display: inline-flex; }
+@media (max-width: 900px) { .magnetic-cta { display: contents; } }
+.fx-on .site-header {
+  transition: background-color .35s var(--ease-out), box-shadow .35s var(--ease-out), transform .35s var(--ease-out);
+}
+.fx-on .hero__photo img {
+  transition: transform 1.2s var(--ease-emph), filter .8s var(--ease-out);
+}
+.fx-on .hero__art:hover .hero__photo img {
+  transform: scale(1.03);
+}
+.fx-on .hero__scroll {
+  transition: opacity .35s var(--ease-out), transform .35s var(--ease-out), color .25s;
+}
+.fx-on .hero__scroll:hover .hero__scroll-line i {
+  animation-duration: 1.2s;
+}
+
+
+/* Hero cinematic polish */
+.fx-on .hero__photo {
+  transition: box-shadow .6s var(--ease-out), transform .6s var(--ease-out);
+}
+.fx-on .hero__art:hover .hero__photo {
+  box-shadow: 0 48px 90px -38px rgba(12, 34, 56, .7);
+}
+.fx-on .hero__card {
+  transition: transform .5s var(--ease-emph), box-shadow .5s var(--ease-out);
+}
+.fx-on .hero__art:hover .hero__card {
+  transform: translateY(-6px) rotate(-1.5deg);
+  box-shadow: 0 28px 50px -18px rgba(12, 34, 56, .45);
+}
+.fx-on .hero__stamp {
+  transition: transform .6s var(--ease-out);
+}
+.fx-on .hero__art:hover .hero__stamp {
+  transform: scale(1.04) rotate(-6deg);
+}
+.hero__glow--a,
+.hero__glow--b {
+  animation: heroGlowFloat 10s ease-in-out infinite alternate;
+}
+.hero__glow--b { animation-duration: 13s; animation-delay: -3s; }
+@keyframes heroGlowFloat {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(20px,-18px,0) scale(1.06); }
+}
+
+/* Premium button hover */
+.fx-on .btn--ink .btn__orb,
+.fx-on .btn--lime .btn__orb {
+  transition: transform .35s var(--ease-snap), background-color .3s var(--ease-out);
+}
+.fx-on .btn--ink:hover .btn__orb,
+.fx-on .btn--lime:hover .btn__orb {
+  transform: translate(3px, -3px) scale(1.06);
+}
+.fx-on .btn--ghost:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Tilt card wrappers */
+.product-tilt { display: block; height: 100%; }
+.product-tilt > .product-card { height: 100%; }
+.fx-on .product-card,
+.fx-on .news-feature,
+.fx-on .news-card,
+.fx-on .member-card {
+  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), border-color .35s var(--ease-out);
+}
+.fx-on .news-feature:hover,
+.fx-on .news-card:hover,
+.fx-on .member-card:hover {
+  box-shadow: 0 28px 60px -28px rgba(12,34,56,.35);
+}
+
+/* Phase 6: micro-interactions */
+.fx-on .nav-link {
+  transition: color .25s var(--ease-out), transform .25s var(--ease-out);
+}
+.fx-on .nav-link:hover {
+  transform: translateY(-1px);
+}
+.fx-on .socials a,
+.fx-on .footer__contact a,
+.fx-on .footer__col a,
+.fx-on .footer-link {
+  transition: transform .25s var(--ease-out), color .25s var(--ease-out), opacity .25s var(--ease-out);
+}
+.fx-on .footer__col a:hover,
+.fx-on .footer-link:hover {
+  transform: translateX(3px);
+}
+.fx-on .contact-method {
+  transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out), border-color .3s var(--ease-out);
+}
+.fx-on .contact-method:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -24px rgba(12,34,56,.28);
+}
+.fx-on .field input,
+.fx-on .field select,
+.fx-on .field textarea {
+  transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out), background-color .25s var(--ease-out);
+}
+.fx-on .field input:focus,
+.fx-on .field select:focus,
+.fx-on .field textarea:focus {
+  box-shadow: 0 0 0 4px rgba(36,79,145,.08);
+}
+.fx-on .float-btn {
+  transition: transform .3s var(--ease-snap), box-shadow .3s var(--ease-out), background-color .25s var(--ease-out);
+}
+.fx-on .back-to-top:hover .icon,
+.fx-on .float-btn--top:hover .icon {
+  transform: translateY(-2px);
+}
+.fx-on .map-cluster {
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+.fx-on .map-cluster:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* Phase 7: responsive/touch/perf tuning */
+@media (pointer: coarse), (max-width: 760px) {
+  .hero__glow--a,
+  .hero__glow--b { animation: none !important; }
+  .fx-on .hero__art:hover .hero__photo,
+  .fx-on .hero__art:hover .hero__card,
+  .fx-on .hero__art:hover .hero__stamp,
+  .fx-on .contact-method:hover,
+  .fx-on .map-cluster:hover,
+  .fx-on .nav-link:hover,
+  .fx-on .footer__col a:hover,
+  .fx-on .footer-link:hover {
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .scroll-progress { height: 2px; }
+}
